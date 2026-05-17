@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", serif;
+  --font-sans: var(--font-inter), Inter, sans-serif;
+
+  --color-blanco-lino: #FAF6EC;
+  --color-arena-calida: #ECE0C8;
+  --color-oliva-profundo: #3D4A2A;
+  --color-carbon-olivado: #1F2419;
+  --color-patina-clara: #94B0A4;
+  --color-bronce-dorado: #B5A579;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF6EC;
+  color: #1F2419;
+  overflow-x: hidden;
+}
+
+/* Heading letter-spacing — readability across all headings */
+h1, h2, h3 {
+  letter-spacing: 0.03em;
+}
+
+/* Eyebrow label */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Display scale */
+.display-xl {
+  font-size: clamp(44px, 8vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.display-l {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+.display-m {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* Scroll reveal */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: scale(1.02);
+}
+
+/* Primary button */
+.btn-primary {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #2d3620;
+}
+
+/* WhatsApp pulse */
+@keyframes pulse-shadow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-pulse {
+  animation: pulse-shadow 2s infinite;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(31, 36, 25, 0.3) 0%, rgba(31, 36, 25, 0.1) 100%);
+}
+
+/* Masonry */
+.masonry-grid {
+  column-count: 3;
+  column-gap: 24px;
+}
+
+.masonry-grid-item {
+  break-inside: avoid;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+  .masonry-grid { column-count: 2; }
+}
+
+@media (max-width: 640px) {
+  .masonry-grid { column-count: 1; }
+}
+
+/* FAQ accordion arrow */
+details summary { cursor: pointer; }
+details[open] summary .faq-arrow { transform: rotate(180deg); }
+.faq-arrow { transition: transform 0.3s ease; }
+
+/* Team scroll */
+.team-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.team-scroll::-webkit-scrollbar { display: none; }
