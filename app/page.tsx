@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import LocationSection from "@/components/sections/LocationSection";
+import ScrollIndicator from "@/components/ui/ScrollIndicator";
 import { SITE_CONFIG } from "@/data/site-config";
 
 export const metadata: Metadata = {
-  title: "Olivo's Premier Padel — Pádel Premium en Mendoza",
+  title: "Olivo's Premier Padel — Pádel de alto nivel en Mendoza",
   description:
-    "Complejo de pádel premium al pie de los Andes. Canchas de competencia, sauna finlandés y recovery room en Luján de Cuyo, Mendoza.",
+    "Tres canchas premium con tecnología Smart Court, iluminación profesional de 1.500 lux y un complejo pensado para jugadores apasionados. Vistalba, Mendoza.",
 };
 
 const ArrowRight = () => (
@@ -21,17 +23,18 @@ export default function HomePage() {
     <>
       <ScrollReveal />
 
-      {/* 1.1 Hero */}
-      <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-        {/* Background placeholder */}
-        <div className="absolute inset-0 bg-arena-calida flex items-center justify-center">
-          <div className="text-center text-carbon-olivado/30 text-xs px-8 font-sans">
-            FOTO / VIDEO DEL COMPLEJO — cordillera + canchas
-          </div>
-        </div>
-
-        {/* Overlay */}
-        <div className="hero-overlay absolute inset-0" />
+      {/* Hero */}
+      <section className="relative min-h-[85vh] md:min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <Image
+          src="/logo-hero-2.png"
+          alt="Olivo's Premier Padel - canchas de pádel con vista a la cordillera de los Andes"
+          fill
+          priority
+          className="object-cover -z-10"
+          style={{ objectPosition: "center 10%" }}
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-blanco-lino/30 -z-10" aria-hidden="true" />
 
         {/* Content */}
         <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 w-full">
@@ -41,11 +44,11 @@ export default function HomePage() {
             </div>
 
             <h1 className="text-[56px] md:text-[72px] font-serif text-carbon-olivado mb-6 leading-[0.95] tracking-[-0.025em]">
-              Tu <em>mejor</em> partido empieza acá.
+              Pádel de alto nivel<br />en Mendoza.
             </h1>
 
             <p className="text-[16px] md:text-xl text-carbon-olivado mb-8 max-w-2xl leading-relaxed">
-              Pádel de competencia, sauna y recovery room al pie de los Andes.
+              Tres canchas premium con tecnología Smart Court, iluminación profesional y un complejo pensado para jugadores apasionados.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -68,22 +71,17 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-carbon-olivado/60">
-          <svg className="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
+        <ScrollIndicator />
       </section>
 
-      {/* 1.2 Data Strip */}
+      {/* Data Strip */}
       <section className="border-t border-b border-carbon-olivado/20 bg-blanco-lino">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 py-6">
           <div className="grid grid-cols-3 gap-0 divide-x divide-carbon-olivado/20">
             {[
-              { label: "CANCHAS", value: "Premium" },
-              { label: "SAUNA", value: "Disponible" },
-              { label: "RECOVERY", value: "Room" },
+              { label: "CANCHAS", value: "Full Panorámicas 360°" },
+              { label: "ILUMINACIÓN", value: "Profesional (1.500 lux)" },
+              { label: "TECNOLOGÍA", value: "Smart Court" },
             ].map((item) => (
               <div key={item.label} className="px-4 md:px-8 text-center">
                 <div className="eyebrow text-carbon-olivado/60 mb-2">{item.label}</div>
@@ -96,17 +94,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1.3 Introduction Block */}
+      {/* Introduction */}
       <section id="intro" className="py-12 md:py-16 bg-blanco-lino fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
           <div className="grid md:grid-cols-5 gap-12 md:gap-16 items-center">
             <div className="md:col-span-3">
               <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight mb-8 leading-[1.05]">
-                Un lugar pensado para jugar serio.
+                Un lugar pensado para jugar mejor.
               </h2>
               <p className="text-[16px] leading-[1.65] text-carbon-olivado mb-4">
-                Olivo&apos;s es un complejo de pádel premium al pie de los Andes. Alejado del ruido,
-                pensado para jugadores que entienden que el descanso también es entrenamiento.
+                Olivo&apos;s es un complejo de pádel premium con canchas de nivel internacional, tecnología integrada y una visión que combina deporte, comunidad y bienestar.
               </p>
               <Link
                 href="/nosotros"
@@ -130,13 +127,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1.4 Services */}
-      <section className="py-20 md:py-32 bg-blanco-lino fade-in-up">
+      {/* Services */}
+      <section className="py-12 md:py-16 bg-blanco-lino fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
           <div className="mb-12 md:mb-16">
             <div className="eyebrow text-carbon-olivado/60 mb-3">SERVICIOS</div>
             <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight">
-              Tres servicios.<br />Una sola experiencia.
+              Pádel, formación<br />y mucho más.
             </h2>
           </div>
 
@@ -145,26 +142,26 @@ export default function HomePage() {
               {
                 href: "/padel",
                 label: "PÁDEL",
-                title: "Canchas premium para jugadores serios.",
+                title: "Tres canchas de nivel internacional.",
                 gradient: "from-patina-clara to-oliva-profundo",
                 lightText: true,
-                placeholder: "Foto de cancha premium vista desde arriba",
+                placeholder: "Foto de cancha panorámica iluminada",
               },
               {
-                href: "/sauna",
-                label: "SAUNA",
-                title: "Calor seco para recuperar después del partido.",
-                gradient: "from-bronce-dorado to-arena-calida",
+                href: "/formacion",
+                label: "FORMACIÓN",
+                title: "Academia, clínicas y torneos.",
+                gradient: "from-arena-calida to-bronce-dorado",
                 lightText: false,
-                placeholder: "Interior de sauna madera natural",
+                placeholder: "Foto de entrenamiento en cancha",
               },
               {
-                href: "/recovery",
-                label: "RECOVERY ROOM",
-                title: "Tu cuerpo también juega después.",
+                href: "/amenities",
+                label: "AMENITIES",
+                title: "Todo lo que necesitás para jugar bien.",
                 gradient: "from-arena-calida to-patina-clara",
                 lightText: false,
-                placeholder: "Recovery room equipamiento profesional",
+                placeholder: "Foto de vestuarios y estacionamiento",
               },
             ].map((card) => (
               <div key={card.href} className="card-hover group cursor-pointer">
@@ -202,8 +199,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1.5 Why Olivo's */}
-      <section className="py-20 md:py-32 bg-blanco-lino fade-in-up">
+      {/* Why Olivo's */}
+      <section className="py-12 md:py-16 bg-blanco-lino fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
           <div className="mb-16">
             <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight">
@@ -214,8 +211,32 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
             {[
               {
+                title: "Canchas de nivel internacional",
+                desc: "1.500 lux de iluminación, césped DTX9600 profesional, diseño panorámico 360° y vidrios templados de 12mm.",
+                icon: (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                  />
+                ),
+              },
+              {
+                title: "Tecnología Smart Court",
+                desc: "Cámaras inteligentes y automatización en cada cancha. Grabación automática, marcadores digitales y análisis de partido.",
+                icon: (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"
+                  />
+                ),
+              },
+              {
                 title: "Ubicación privilegiada",
-                desc: "Al pie de la precordillera de los Andes, entre barrios privados. Alejado del ruido, cerca de todo.",
+                desc: "Al pie de la cordillera de los Andes, en Vistalba. Entorno natural único que no encontrás en ningún otro club de Mendoza.",
                 icon: (
                   <path
                     strokeLinecap="round"
@@ -226,38 +247,14 @@ export default function HomePage() {
                 ),
               },
               {
-                title: "Canchas premium",
-                desc: "Las mejores superficies de Mendoza. Iluminación LED profesional. Climatización integral.",
-                icon: (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                ),
-              },
-              {
-                title: "Filosofía wellness",
-                desc: "Deporte, recuperación y naturaleza en un solo lugar. El rendimiento empieza con el descanso.",
+                title: "Visión integral del deporte",
+                desc: "Pádel, formación técnica, competición y wellness en un solo lugar. Un club pensado para jugadores apasionados por su deporte.",
                 icon: (
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={1.5}
                     d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                  />
-                ),
-              },
-              {
-                title: "Espacio exclusivo",
-                desc: "Ambiente reservado para quienes valoran la calidad sobre la cantidad. Sin aglomeraciones.",
-                icon: (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
                   />
                 ),
               },
@@ -280,133 +277,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1.6 Memberships Preview */}
-      <section className="py-20 md:py-32 bg-arena-calida fade-in-up">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight mb-6">
-              Una membresía.<br />Todo el complejo.
-            </h2>
-            <p className="text-[16px] leading-relaxed text-carbon-olivado/80 mb-12">
-              Acceso ilimitado a canchas, sauna y recovery room. Sistema de reservas prioritario.
-              Precios preferenciales en eventos y clínicas.
-            </p>
-
-            <div className="bg-blanco-lino rounded-lg p-8 md:p-12 max-w-2xl mx-auto">
-              <div className="eyebrow text-carbon-olivado/60 mb-4">PRÓXIMAMENTE</div>
-              <h3 className="font-serif text-[22px] text-carbon-olivado mb-8">
-                Avisame cuando lance
-              </h3>
-
-              <form className="space-y-4" action="#">
-                {[
-                  { label: "NOMBRE", type: "text", placeholder: "Tu nombre" },
-                  { label: "EMAIL", type: "email", placeholder: "tu@email.com" },
-                  { label: "WHATSAPP (OPCIONAL)", type: "tel", placeholder: "+54 9 261 123 4567" },
-                ].map((f) => (
-                  <div key={f.label}>
-                    <label className="eyebrow text-carbon-olivado/60 block mb-2">{f.label}</label>
-                    <input
-                      type={f.type}
-                      placeholder={f.placeholder}
-                      className="w-full px-4 py-3 border border-carbon-olivado/30 rounded bg-transparent text-carbon-olivado placeholder:text-carbon-olivado/40 focus:outline-none focus:border-oliva-profundo transition-colors"
-                    />
-                  </div>
-                ))}
-                <button
-                  type="submit"
-                  className="btn-primary w-full bg-oliva-profundo text-blanco-lino px-7 py-4 rounded text-[14px] font-medium tracking-wide mt-6"
-                >
-                  Anotarme
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 1.7 Gallery */}
-      <section className="py-20 md:py-32 bg-blanco-lino fade-in-up">
+      {/* Coming Soon */}
+      <section className="py-16 md:py-20 bg-arena-calida fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
           <div className="mb-12">
             <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight">
-              El complejo.
+              Lo que se viene.
             </h2>
           </div>
 
-          {/* Desktop masonry */}
-          <div className="hidden md:block masonry-grid">
-            {[
-              { aspect: "aspect-[4/3]", grad: "from-patina-clara to-arena-calida", light: false, label: "Vista exterior del complejo" },
-              { aspect: "aspect-[3/4]", grad: "from-oliva-profundo to-patina-clara", light: true, label: "Cancha iluminada al atardecer" },
-              { aspect: "aspect-square", grad: "from-arena-calida to-bronce-dorado", light: false, label: "Detalle interior sauna" },
-              { aspect: "aspect-[4/3]", grad: "from-patina-clara to-oliva-profundo", light: true, label: "Vista de la precordillera" },
-              { aspect: "aspect-[3/4]", grad: "from-bronce-dorado to-arena-calida", light: false, label: "Recovery room equipamiento" },
-              { aspect: "aspect-[4/3]", grad: "from-arena-calida to-patina-clara", light: false, label: "Estacionamiento y acceso" },
-            ].map((item, i) => (
-              <div key={i} className="masonry-grid-item">
-                <div className={`${item.aspect} bg-gradient-to-br ${item.grad} rounded-lg overflow-hidden`}>
-                  <div className="w-full h-full flex items-center justify-center p-4">
-                    <div className={`text-center text-xs font-sans ${item.light ? "text-blanco-lino/40" : "text-carbon-olivado/30"}`}>
-                      {item.label}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile horizontal scroll */}
-          <div className="md:hidden overflow-x-auto">
-            <div className="flex gap-4 pb-4" style={{ scrollSnapType: "x mandatory" }}>
-              {[
-                { grad: "from-patina-clara to-arena-calida", light: false, label: "Vista exterior" },
-                { grad: "from-oliva-profundo to-patina-clara", light: true, label: "Cancha iluminada" },
-                { grad: "from-arena-calida to-bronce-dorado", light: false, label: "Sauna interior" },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className={`flex-none w-[85vw] aspect-[4/3] bg-gradient-to-br ${item.grad} rounded-lg`}
-                  style={{ scrollSnapAlign: "start" }}
-                >
-                  <div className="w-full h-full flex items-center justify-center p-4">
-                    <div className={`text-center text-xs font-sans ${item.light ? "text-blanco-lino/40" : "text-carbon-olivado/30"}`}>
-                      {item.label}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 1.8 Coming Soon */}
-      <section className="py-20 md:py-32 bg-arena-calida fade-in-up">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
-          <div className="mb-12">
-            <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight">
-              Lo que viene.
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 mb-10">
             {[
               {
+                title: "Recovery Room",
+                desc: "Sauna seco, crioterapia e hidromasajes. Recuperación profesional post-partido.",
+                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />,
+              },
+              {
+                title: "Bar gastronómico",
+                desc: "Reconocido bar gastronómico de Mendoza, con buen nivel y patio cervecero. El cierre ideal para cada partido.",
+                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />,
+              },
+              {
                 title: "Sistema de membresías",
+                desc: "Planes individuales, familiares y empresariales. Descuentos en todos los servicios del complejo.",
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />,
               },
               {
-                title: "Sistema de reservas propio",
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />,
-              },
-              {
-                title: "Clínicas y entrenamientos",
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />,
-              },
-              {
-                title: "Servicios wellness adicionales",
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />,
+                title: "Nuevos servicios wellness",
+                desc: "El complejo seguirá expandiéndose con servicios pensados para el bienestar integral de los jugadores.",
+                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />,
               },
             ].map((item) => (
               <div key={item.title} className="flex items-start gap-4">
@@ -417,16 +317,25 @@ export default function HomePage() {
                 </div>
                 <div>
                   <h3 className="font-serif text-[22px] text-carbon-olivado mb-1">{item.title}</h3>
-                  <p className="eyebrow text-carbon-olivado/60">PRÓXIMAMENTE</p>
+                  <p className="text-sm text-carbon-olivado/80 leading-relaxed mb-1">{item.desc}</p>
+                  <span className="eyebrow text-carbon-olivado/50" style={{ fontSize: "10px" }}>PRÓXIMAMENTE</span>
                 </div>
               </div>
             ))}
           </div>
+
+          <Link
+            href="/proximamente"
+            className="inline-flex items-center text-carbon-olivado font-medium hover:text-oliva-profundo transition-colors"
+          >
+            Ver todo el plan de expansión
+            <ArrowRight />
+          </Link>
         </div>
       </section>
 
-      {/* 1.9 Instagram */}
-      <section className="py-20 md:py-32 bg-blanco-lino fade-in-up">
+      {/* Instagram */}
+      <section className="py-16 md:py-20 bg-blanco-lino fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
           <div className="mb-12 text-center">
             <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight mb-4">
@@ -469,7 +378,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Location */}
       <LocationSection />
     </>
   );

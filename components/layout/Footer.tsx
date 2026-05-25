@@ -33,9 +33,9 @@ export default function Footer() {
                 <ul className="space-y-2 text-sm">
                   {[
                     { href: "/padel", label: "Pádel" },
-                    { href: "/sauna", label: "Sauna" },
-                    { href: "/recovery", label: "Recovery Room" },
-                    { href: "/membresias", label: "Membresías" },
+                    { href: "/formacion", label: "Formación" },
+                    { href: "/amenities", label: "Amenities" },
+                    { href: "/proximamente", label: "Próximamente" },
                   ].map((l) => (
                     <li key={l.href}>
                       <Link
@@ -100,8 +100,7 @@ export default function Footer() {
               <div>
                 <h4 className="eyebrow text-blanco-lino/60 mb-3">HORARIOS</h4>
                 <ul className="space-y-1 text-sm text-blanco-lino/80">
-                  <li>{SITE_CONFIG.hoursWeekdays}</li>
-                  <li>{SITE_CONFIG.hoursWeekends}</li>
+                  <li>{SITE_CONFIG.hours}</li>
                 </ul>
               </div>
             </div>

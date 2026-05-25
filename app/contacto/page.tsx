@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
+import ScrollIndicator from "@/components/ui/ScrollIndicator";
 import { SITE_CONFIG } from "@/data/site-config";
 
 export const metadata: Metadata = {
@@ -14,8 +16,17 @@ export default function ContactoPage() {
       <ScrollReveal />
 
       {/* Hero */}
-      <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-arena-calida via-blanco-lino to-patina-clara" />
+      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <Image
+          src="/logo-hero-2.png"
+          alt="Olivo's Premier Padel - vista del complejo con la cordillera de los Andes"
+          fill
+          priority
+          className="object-cover -z-10"
+          style={{ objectPosition: "center 30%" }}
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-blanco-lino/40 -z-10" aria-hidden="true" />
         <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 py-24 text-center">
           <div className="eyebrow text-carbon-olivado/70 mb-6">CONTACTO</div>
           <h1 className="text-[56px] md:text-[72px] font-serif text-carbon-olivado mb-6 leading-[0.95] tracking-[-0.02em]">
@@ -25,6 +36,7 @@ export default function ContactoPage() {
             Estamos para responder todas tus preguntas.
           </p>
         </div>
+        <ScrollIndicator />
       </section>
 
       {/* Contact methods */}
@@ -185,8 +197,7 @@ export default function ContactoPage() {
               <div>
                 <h4 className="eyebrow text-carbon-olivado/60 mb-3">HORARIOS</h4>
                 <p className="text-base text-carbon-olivado/80 leading-relaxed">
-                  {SITE_CONFIG.hoursWeekdays}<br />
-                  {SITE_CONFIG.hoursWeekends}
+                  {SITE_CONFIG.hours}
                 </p>
               </div>
               <div>

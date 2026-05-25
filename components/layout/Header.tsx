@@ -7,9 +7,9 @@ import { SITE_CONFIG } from "@/data/site-config";
 
 const navLinks = [
   { href: "/padel", label: "Pádel" },
-  { href: "/sauna", label: "Sauna" },
-  { href: "/recovery", label: "Recovery" },
-  { href: "/membresias", label: "Membresías" },
+  { href: "/formacion", label: "Formación y Competición" },
+  { href: "/amenities", label: "Amenities" },
+  { href: "/proximamente", label: "Próximamente" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },
 ];
@@ -29,12 +29,12 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="Olivo's Premier Padel"
-              width={56}
-              height={56}
-              className="w-[56px] h-[56px] object-contain"
+              width={64}
+              height={64}
+              className="w-[52px] h-[52px] md:w-[64px] md:h-[64px] object-contain"
               priority
             />
-            <span style={{ fontFamily: "var(--font-instrument-serif)", fontSize: "16px", color: "#3D4A2A", letterSpacing: "0.06em" }}>
+            <span style={{ fontFamily: "var(--font-instrument-serif)", fontSize: "17px", color: "#3D4A2A", letterSpacing: "0.06em" }}>
               OLIVO&apos;S PREMIER PADEL
             </span>
           </Link>

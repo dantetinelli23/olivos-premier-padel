@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import LocationSection from "@/components/sections/LocationSection";
+import ScrollIndicator from "@/components/ui/ScrollIndicator";
 import { SITE_CONFIG } from "@/data/site-config";
 
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Conocé la historia de Olivo's Premier Padel: un complejo deportivo-wellness al pie de los Andes, pensado para jugadores que entienden la diferencia entre cantidad y calidad.",
+    "El proyecto detrás de Olivo's Premier Padel: canchas de nivel internacional, tecnología Smart Court y una visión integral del deporte en Mendoza.",
 };
 
 const ArrowRight = () => (
@@ -16,26 +18,54 @@ const ArrowRight = () => (
   </svg>
 );
 
-const pillars = [
+const filosofia = [
   {
-    title: "Naturaleza",
-    desc: "Al pie de la cordillera, rodeados de aire puro. La montaña no es decorado, es parte de la experiencia.",
-    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
+    title: "La experiencia y el detalle",
+    text: "Mentalidad perfeccionista detrás de cada instalación. Cada detalle pensado para que todo funcione.",
+    icon: (
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"
+      />
+    ),
   },
   {
-    title: "Deporte",
-    desc: "Canchas premium, iluminación profesional, superficie de competencia. Esto es para jugar en serio.",
-    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />,
+    title: "El espíritu de equipo",
+    text: "Liderazgo enfocado en el bienestar colectivo. El éxito del club se construye cuidando a quien lo opera y a quien juega.",
+    icon: (
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"
+      />
+    ),
   },
   {
-    title: "Bienestar",
-    desc: "Sauna, recovery room, espacios de descanso. El entrenamiento empieza cuando termina el partido.",
-    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />,
+    title: "Visión integral del deporte",
+    text: "No solo canchas: formación, competición, recuperación y comunidad en un solo lugar. Pensado para el jugador completo.",
+    icon: (
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"
+      />
+    ),
   },
   {
-    title: "Comunidad",
-    desc: "Un espacio exclusivo sin ser elitista. Para quienes valoran el respeto, el nivel y el silencio.",
-    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />,
+    title: "Inspirados en el olivo",
+    text: "Símbolo de paz, fortaleza y renovación a lo largo de la historia. La filosofía detrás del nombre guía cada decisión del club.",
+    icon: (
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+        d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
+      />
+    ),
   },
 ];
 
@@ -75,90 +105,122 @@ export default function NosotrosPage() {
     <>
       <ScrollReveal />
 
-      {/* Hero */}
+      {/* Block 1 — Hero */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-patina-clara via-arena-calida to-bronce-dorado">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center text-carbon-olivado/30 text-xs font-sans px-8">
-              Foto: cordillera al amanecer con complejo en primer plano
-            </div>
-          </div>
-        </div>
+        <Image
+          src="/logo-hero-2.png"
+          alt="Olivo's Premier Padel - vista del complejo con la cordillera de los Andes"
+          fill
+          priority
+          className="object-cover -z-10"
+          style={{ objectPosition: "center 30%" }}
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-blanco-lino/40 -z-10" aria-hidden="true" />
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 py-24 text-center">
           <div className="eyebrow text-carbon-olivado/70 mb-6">NOSOTROS</div>
           <h1 className="text-[56px] md:text-[72px] font-serif text-carbon-olivado leading-[0.95] tracking-[-0.02em]">
-            Un lugar para volver<br />a uno mismo.
+            Más que un club de pádel.
           </h1>
         </div>
+        <ScrollIndicator />
       </section>
 
-      {/* Historia / Manifiesto */}
-      <section className="py-20 md:py-32 bg-blanco-lino fade-in-up">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
-          <div className="max-w-[860px] mx-auto">
-            <p className="text-lg leading-[1.8] text-carbon-olivado mb-8">
-              El apellido viene de familia. La visión, de entender que el pádel ya no es solo un
-              deporte social. Es competencia, técnica, entrenamiento serio. Y el cuerpo que entrena
-              serio necesita recuperarse serio.
-            </p>
-
-            <div className="w-full max-w-2xl mx-auto aspect-video bg-gradient-to-br from-arena-calida to-patina-clara rounded-lg my-12 overflow-hidden">
-              <div className="w-full h-full flex items-center justify-center p-8">
-                <div className="text-center text-carbon-olivado/30 text-xs font-sans">
-                  Foto: vista aérea del complejo con la cordillera
-                </div>
-              </div>
-            </div>
-
-            <p className="text-lg leading-[1.8] text-carbon-olivado mb-8">
-              Elegimos esta ubicación porque queríamos alejarnos del ruido de la ciudad sin perder
-              cercanía. Al pie de los Andes, entre barrios privados, con vista directa a la
-              precordillera. Un lugar donde el aire es distinto y la montaña te recuerda que hay
-              ritmos más lentos.
-            </p>
-
-            <p className="text-lg leading-[1.8] text-carbon-olivado mb-8">
-              Olivo&apos;s no es un club masivo. Es un espacio pensado para quienes entienden la
-              diferencia entre cantidad y calidad. Entre gritar y susurrar. Entre llenar canchas y
-              cuidar cada detalle.
-            </p>
-
-            <p className="text-lg leading-[1.8] text-carbon-olivado">
-              Acá no prometemos relax tipo spa. Prometemos rendimiento, recuperación y respeto por
-              el juego. Elegancia atlética. Espíritu de competencia. Placer del estilo.
-            </p>
-          </div>
+      {/* Block 2 — El concepto */}
+      <section className="py-16 md:py-24 bg-blanco-lino fade-in-up">
+        <div className="max-w-[720px] mx-auto px-5 md:px-8 text-center">
+          <div className="eyebrow text-carbon-olivado/60 mb-4">EL CONCEPTO</div>
+          <h2 className="font-serif text-[40px] md:text-[48px] text-carbon-olivado tracking-tight mb-8 leading-tight">
+            Donde la exigencia y el disfrute se encuentran.
+          </h2>
+          <p className="text-[16px] md:text-lg leading-[1.75] text-carbon-olivado/80">
+            Creemos que el pádel es más que un deporte. Diseñamos un espacio donde la competencia
+            exigente, el descanso y la comunidad se cruzan. Olivo&apos;s nace de una mirada
+            perfeccionista: que cada cancha, cada detalle y cada decisión del complejo estén
+            pensados para que el jugador encuentre lo que busca, sin compromisos.
+          </p>
         </div>
       </section>
 
-      {/* Filosofía */}
-      <section className="py-20 md:py-32 bg-arena-calida fade-in-up">
+      {/* Block 3 — Nuestra Filosofía */}
+      <section className="py-16 md:py-24 bg-arena-calida fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
-          <div className="mb-16 text-center">
+          <div className="mb-12 text-center">
             <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight">
               Nuestra filosofía.
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-            {pillars.map((p) => (
-              <div key={p.title} className="text-center">
-                <div className="mb-6 flex justify-center">
-                  <svg className="w-12 h-12 text-carbon-olivado" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    {p.icon}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
+            {filosofia.map((card) => (
+              <div key={card.title} className="bg-blanco-lino rounded-lg p-6 md:p-8 text-center">
+                <div className="mb-5 flex justify-center">
+                  <svg className="w-10 h-10 text-oliva-profundo" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    {card.icon}
                   </svg>
                 </div>
-                <h3 className="font-serif text-[22px] text-carbon-olivado mb-4">{p.title}</h3>
-                <p className="text-[16px] leading-[1.65] text-carbon-olivado/80">{p.desc}</p>
+                <h3 className="font-serif text-[20px] text-carbon-olivado mb-3 leading-tight">
+                  {card.title}
+                </h3>
+                <p className="text-sm text-carbon-olivado/80 leading-relaxed">{card.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-20 md:py-32 bg-blanco-lino fade-in-up">
+      {/* Block 4 — La historia */}
+      <section className="py-16 md:py-24 bg-blanco-lino fade-in-up">
+        <div className="max-w-[720px] mx-auto px-5 md:px-8">
+          <div className="eyebrow text-carbon-olivado/60 mb-4">EL PROYECTO</div>
+          <h2 className="font-serif text-[40px] md:text-[48px] text-carbon-olivado tracking-tight mb-10 leading-tight">
+            Cómo nace Olivo&apos;s.
+          </h2>
+          <div className="space-y-6">
+            <p className="text-[16px] md:text-lg leading-[1.75] text-carbon-olivado/80">
+              Olivo&apos;s nace de una visión clara: que en Mendoza haga falta un complejo de pádel
+              donde el nivel de las canchas, la experiencia del jugador y la estructura del negocio
+              estén a la altura del deporte que se viene jugando.
+            </p>
+            <p className="text-[16px] md:text-lg leading-[1.75] text-carbon-olivado/80">
+              Decidimos no hacer un club más. Apostamos por canchas que cumplen con estándares
+              internacionales, tecnología en cada superficie, y una visión integral que va a sumar
+              formación, competición y wellness a lo largo del tiempo.
+            </p>
+            <p className="text-[16px] md:text-lg leading-[1.75] text-carbon-olivado/80">
+              Detrás del proyecto hay una administración comprometida, enfocada en construir algo que dure,
+              que crezca y que esté a la altura de quienes lo eligen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Block 5 — El símbolo del olivo */}
+      <section className="py-20 md:py-28 bg-arena-calida fade-in-up">
+        <div className="max-w-[760px] mx-auto px-5 md:px-8 text-center">
+          <div className="eyebrow text-carbon-olivado/60 mb-4">EL NOMBRE</div>
+          <h2 className="font-serif text-[40px] md:text-[48px] text-carbon-olivado tracking-tight mb-10 leading-tight">
+            <em>Por qué Olivo&apos;s.</em>
+          </h2>
+          <div className="space-y-6">
+            <p className="text-[16px] md:text-lg leading-[1.75] text-carbon-olivado/80">
+              El nombre viene del apellido familiar. Pero también del árbol.
+            </p>
+            <p className="text-[16px] md:text-lg leading-[1.75] text-carbon-olivado/80">
+              El olivo ha sido considerado durante miles de años un símbolo de paz, sabiduría y
+              renovación. En la cultura mediterránea, en la Biblia, en la mitología griega, el olivo
+              aparece una y otra vez como símbolo de fortaleza, conexión y bendición.
+            </p>
+            <p className="text-[16px] md:text-lg leading-[1.75] text-carbon-olivado font-medium">
+              No es casualidad que el complejo lleve este nombre. Es una declaración de propósito.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Block 6 — Nuestro equipo */}
+      <section className="py-16 md:py-24 bg-blanco-lino fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
           <div className="mb-16 text-center">
             <p className="eyebrow text-carbon-olivado/60 mb-4">EQUIPO</p>
@@ -218,11 +280,10 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-      {/* Location */}
+      {/* Block 7 — Location + CTA */}
       <LocationSection />
 
-      {/* CTA Final */}
-      <section className="py-20 md:py-32 bg-blanco-lino fade-in-up">
+      <section className="py-16 md:py-20 bg-blanco-lino fade-in-up">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 text-center">
           <h2 className="font-serif text-[48px] text-carbon-olivado tracking-tight mb-8">
             Vení a conocerlo.
