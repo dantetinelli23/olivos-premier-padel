@@ -31,7 +31,7 @@ export default function HomePage() {
           fill
           priority
           className="object-cover -z-10"
-          style={{ objectPosition: "center 10%" }}
+          style={{ objectPosition: "center 65%" }}
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-blanco-lino/30 -z-10" aria-hidden="true" />
