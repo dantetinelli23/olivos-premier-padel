@@ -115,12 +115,14 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-2">
-              <div className="aspect-[4/5] bg-gradient-to-br from-arena-calida to-patina-clara rounded-lg overflow-hidden relative">
-                <div className="absolute inset-0 flex items-center justify-center p-8">
-                  <div className="text-center text-carbon-olivado/40 text-xs font-sans">
-                    Foto vertical del complejo con vista a la precordillera
-                  </div>
-                </div>
+              <div className="aspect-[4/5] rounded-lg overflow-hidden relative">
+                <Image
+                  src="/foto-vertical-complejo.png"
+                  alt="Complejo Olivo's Premier Padel con vista a la precordillera"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                />
               </div>
             </div>
           </div>
@@ -143,41 +145,36 @@ export default function HomePage() {
                 href: "/padel",
                 label: "PÁDEL",
                 title: "Tres canchas de nivel internacional.",
-                gradient: "from-patina-clara to-oliva-profundo",
-                lightText: true,
-                placeholder: "Foto de cancha panorámica iluminada",
+                img: "/cancha-panoramica-iluminada.jpeg",
+                alt: "Cancha de pádel panorámica iluminada en Olivo's Premier Padel",
+                objectPosition: "40% center",
               },
               {
                 href: "/formacion",
                 label: "FORMACIÓN",
                 title: "Academia, clínicas y torneos.",
-                gradient: "from-arena-calida to-bronce-dorado",
-                lightText: false,
-                placeholder: "Foto de entrenamiento en cancha",
+                img: "/entrenamiento-cancha.webp",
+                alt: "Entrenamiento en cancha de pádel",
               },
               {
                 href: "/amenities",
                 label: "AMENITIES",
                 title: "Todo lo que necesitás para jugar bien.",
-                gradient: "from-arena-calida to-patina-clara",
-                lightText: false,
-                placeholder: "Foto de vestuarios y estacionamiento",
+                img: "/vestuarios-estacionamiento.jpeg",
+                alt: "Vestuarios y estacionamiento del complejo",
               },
             ].map((card) => (
               <div key={card.href} className="card-hover group cursor-pointer">
                 <div className="bg-arena-calida rounded-lg overflow-hidden border-b-2 border-carbon-olivado/10">
-                  <div
-                    className={`aspect-[4/5] bg-gradient-to-br ${card.gradient} relative overflow-hidden`}
-                  >
-                    <div className="absolute inset-0 flex items-center justify-center p-8">
-                      <div
-                        className={`text-center text-xs font-sans ${
-                          card.lightText ? "text-blanco-lino/60" : "text-carbon-olivado/40"
-                        }`}
-                      >
-                        {card.placeholder}
-                      </div>
-                    </div>
+                  <div className="aspect-[4/5] relative overflow-hidden">
+                    <Image
+                      src={card.img}
+                      alt={card.alt}
+                      fill
+                      className="object-cover"
+                      style={card.objectPosition ? { objectPosition: card.objectPosition } : undefined}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
                   </div>
                   <div className="p-8">
                     <div className="eyebrow text-carbon-olivado/60 mb-2">{card.label}</div>

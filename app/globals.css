@@ -115,6 +115,13 @@ h1, h2, h3 {
   margin-bottom: 24px;
 }
 
+.masonry-grid-item--featured {
+  column-span: all;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 @media (max-width: 1024px) {
   .masonry-grid { column-count: 2; }
 }

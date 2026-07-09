@@ -32,19 +32,6 @@ const amenities = [
     ),
   },
   {
-    label: "VESTUARIOS",
-    title: "Vestuarios completos.",
-    desc: "Vestuarios separados para hombres y mujeres. Baños individuales, duchas con agua caliente y lockers para guardar equipamiento durante la sesión.",
-    icon: (
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-      />
-    ),
-  },
-  {
     label: "ALQUILER DE PALETAS",
     title: "Alquilamos paletas de pádel.",
     desc: "Contamos con paletas de pádel disponibles para alquilar en recepción. Pelotas disponibles para compra en el local.",

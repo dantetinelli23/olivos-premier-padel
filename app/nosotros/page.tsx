@@ -71,30 +71,30 @@ const filosofia = [
 
 const teamMembers = [
   {
-    name: "Martín Olivo",
+    name: "Cristian Olivo",
     role: "FUNDADOR",
-    bio: "Jugador de pádel profesional con 15 años de experiencia. La visión detrás del proyecto.",
+    bio: "",
     grad: "from-arena-calida to-patina-clara",
     light: false,
   },
   {
-    name: "Laura Sánchez",
-    role: "DIRECTORA DE OPERACIONES",
-    bio: "Especialista en gestión deportiva. Asegura que cada detalle funcione como debe.",
+    name: "",
+    role: "",
+    bio: "",
     grad: "from-patina-clara to-bronce-dorado",
     light: false,
   },
   {
-    name: "Diego Fernández",
-    role: "COORDINADOR TÉCNICO",
-    bio: "Ingeniero con experiencia en instalaciones deportivas de alto rendimiento.",
+    name: "",
+    role: "",
+    bio: "",
     grad: "from-bronce-dorado to-arena-calida",
     light: false,
   },
   {
-    name: "Ana Romero",
-    role: "WELLNESS & RECOVERY",
-    bio: "Kinesióloga deportiva especializada en recuperación muscular y sauna terapéutica.",
+    name: "",
+    role: "",
+    bio: "",
     grad: "from-patina-clara to-oliva-profundo",
     light: true,
   },
@@ -240,11 +240,9 @@ export default function NosotrosPage() {
                     </div>
                   </div>
                 </div>
-                <h3 className="font-serif text-[20px] text-carbon-olivado mb-1">{m.name}</h3>
-                <p className="text-[12px] font-medium tracking-[0.18em] text-oliva-profundo mb-3 uppercase">
-                  {m.role}
-                </p>
-                <p className="text-[15px] text-carbon-olivado/80 leading-[1.6]">{m.bio}</p>
+                {m.name && <h3 className="font-serif text-[20px] text-carbon-olivado mb-1">{m.name}</h3>}
+                {m.role && <p className="text-[12px] font-medium tracking-[0.18em] text-oliva-profundo mb-3 uppercase">{m.role}</p>}
+                {m.bio && <p className="text-[15px] text-carbon-olivado/80 leading-[1.6]">{m.bio}</p>}
               </div>
             ))}
           </div>

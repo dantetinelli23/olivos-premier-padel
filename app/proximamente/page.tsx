@@ -147,12 +147,18 @@ export default function ProximamentePage() {
                 El cierre ideal para cada partido.
               </p>
             </div>
-            <div className="aspect-[4/3] bg-gradient-to-br from-bronce-dorado to-arena-calida rounded-lg overflow-hidden">
-              <div className="w-full h-full flex items-center justify-center p-8">
-                <div className="text-center text-carbon-olivado/30 text-xs font-sans">
-                  Foto del bar gastronómico
+            <div className="grid grid-cols-2 gap-3">
+              {["/bar-1.jpeg", "/bar-2.jpeg", "/bar-3.jpeg", "/bar-4.jpeg"].map((src, i) => (
+                <div key={i} className="aspect-square rounded-lg overflow-hidden relative">
+                  <Image
+                    src={src}
+                    alt={`Bar gastronómico Olivo's - foto ${i + 1}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                  />
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

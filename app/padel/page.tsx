@@ -225,20 +225,22 @@ export default function PadelPage() {
 
           <div className="hidden md:block masonry-grid">
             {[
-              { aspect: "aspect-[4/3]", grad: "from-oliva-profundo to-patina-clara", light: true, label: "Vista aérea cancha 1" },
-              { aspect: "aspect-[3/4]", grad: "from-patina-clara to-arena-calida", light: false, label: "Detalle superficie DTX9600" },
-              { aspect: "aspect-square", grad: "from-arena-calida to-bronce-dorado", light: false, label: "Cancha iluminada 1.500 lux" },
-              { aspect: "aspect-[4/3]", grad: "from-patina-clara to-oliva-profundo", light: true, label: "Vista panorámica 360°" },
-              { aspect: "aspect-[3/4]", grad: "from-bronce-dorado to-arena-calida", light: false, label: "Smart Court en acción" },
-              { aspect: "aspect-[4/3]", grad: "from-arena-calida to-patina-clara", light: false, label: "Vestuarios" },
+              { aspect: "aspect-[4/3]", src: "/cancha-aerea.jpeg", alt: "Vista aérea cancha 1" },
+              { aspect: "aspect-[3/4]", src: "/cancha-superficie.jpeg", alt: "Detalle superficie DTX9600" },
+              { aspect: "aspect-square", src: "/cancha-panoramica.webp", alt: "Cancha iluminada 1.500 lux" },
+              { aspect: "aspect-[4/3]", src: "/cancha-panoramica-360.jpeg", alt: "Vista panorámica 360°" },
+              { aspect: "aspect-[4/3]", src: "/imagen-cancha.jpeg", alt: "Cancha de pádel Olivo's Premier Padel" },
+              { aspect: "aspect-[4/3]", src: "/smart-court-accion.webp", alt: "Smart Court en acción" },
             ].map((item, i) => (
               <div key={i} className="masonry-grid-item">
-                <div className={`${item.aspect} bg-gradient-to-br ${item.grad} rounded-lg overflow-hidden`}>
-                  <div className="w-full h-full flex items-center justify-center p-4">
-                    <div className={`text-center text-xs font-sans ${item.light ? "text-blanco-lino/40" : "text-carbon-olivado/30"}`}>
-                      {item.label}
-                    </div>
-                  </div>
+                <div className={`${item.aspect} rounded-lg overflow-hidden relative`}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
                 </div>
               </div>
             ))}
@@ -246,15 +248,23 @@ export default function PadelPage() {
 
           <div className="md:hidden overflow-x-auto">
             <div className="flex gap-4 pb-4" style={{ scrollSnapType: "x mandatory" }}>
-              {["Vista cancha", "Superficie DTX9600", "Iluminación 1.500 lux"].map((label, i) => (
+              {[
+                { src: "/cancha-aerea.jpeg", alt: "Vista cancha" },
+                { src: "/cancha-superficie.jpeg", alt: "Superficie DTX9600" },
+                { src: "/cancha-panoramica-360.jpeg", alt: "Vista panorámica 360°" },
+              ].map((item, i) => (
                 <div
                   key={i}
-                  className="flex-none w-[85vw] aspect-[4/3] bg-gradient-to-br from-oliva-profundo to-patina-clara rounded-lg"
+                  className="flex-none w-[85vw] aspect-[4/3] rounded-lg overflow-hidden relative"
                   style={{ scrollSnapAlign: "start" }}
                 >
-                  <div className="w-full h-full flex items-center justify-center p-4">
-                    <div className="text-center text-blanco-lino/40 text-xs font-sans">{label}</div>
-                  </div>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    className="object-cover"
+                    sizes="85vw"
+                  />
                 </div>
               ))}
             </div>

@@ -5,7 +5,6 @@ import ScrollReveal from "@/components/ScrollReveal";
 import LocationSection from "@/components/sections/LocationSection";
 import ScrollIndicator from "@/components/ui/ScrollIndicator";
 import { SITE_CONFIG } from "@/data/site-config";
-import { team } from "@/data/team";
 
 export const metadata: Metadata = {
   title: "Formación y Competición",
@@ -175,19 +174,11 @@ export default function FormacionPage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {team.map((member) => (
-              <div key={member.name} className="bg-blanco-lino rounded-lg p-6 card-hover">
-                {/* Avatar */}
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="bg-blanco-lino rounded-lg p-6 card-hover">
                 <div className="w-16 h-16 rounded-full bg-gradient-to-br from-arena-calida to-patina-clara mx-auto mb-4" />
-                <h3 className="font-serif text-[18px] text-carbon-olivado text-center mb-1 leading-tight">
-                  {member.name}
-                </h3>
-                <p className="eyebrow text-oliva-profundo text-center mb-3" style={{ fontSize: "11px" }}>
-                  {member.role.toUpperCase()}
-                </p>
-                <p className="text-sm text-carbon-olivado/70 text-center leading-relaxed line-clamp-3">
-                  {member.bio}
-                </p>
+                <div className="h-4 w-3/4 mx-auto bg-carbon-olivado/10 rounded mb-2" />
+                <div className="h-3 w-1/2 mx-auto bg-carbon-olivado/10 rounded" />
               </div>
             ))}
           </div>
