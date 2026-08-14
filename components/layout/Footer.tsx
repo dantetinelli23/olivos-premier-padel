@@ -119,7 +119,7 @@ export default function Footer() {
             <div>
               <h4 className="eyebrow text-blanco-lino/60 mb-2">TELÉFONO</h4>
               <a
-                href={`tel:${SITE_CONFIG.phone.replace(/\s/g, "")}`}
+                href={`tel:${SITE_CONFIG.phone.replace(/[^\d+]/g, "")}`}
                 className="text-blanco-lino/80 text-sm hover:text-blanco-lino transition-opacity"
               >
                 {SITE_CONFIG.phone}

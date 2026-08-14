@@ -72,7 +72,7 @@ export default function ContactoPage() {
               <h3 className="font-serif text-[22px] text-carbon-olivado mb-3">Teléfono</h3>
               <p className="text-sm text-carbon-olivado/80 mb-4">Lun - Vie: 9:00 - 20:00</p>
               <a
-                href={`tel:${SITE_CONFIG.phone.replace(/\s/g, "")}`}
+                href={`tel:${SITE_CONFIG.phone.replace(/[^\d+]/g, "")}`}
                 className="text-oliva-profundo font-medium text-sm hover:underline"
               >
                 {SITE_CONFIG.phone}
