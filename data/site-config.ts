@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   name: "Olivo's Premier Padel",
   tagline: "Pádel de competencia al pie de los Andes. Mendoza, Argentina.",
-  reservationUrl: "https://atcsports.io/",
+  reservationUrl: "https://atcsports.io/venues/olivos-premier-padel-vistalba",
   whatsapp: "5492617742902",
   whatsappUrl: "https://wa.me/5492617742902",
   address: "C. Portillo de Piuquenes 1451, M5509 Vistalba, Mendoza",
